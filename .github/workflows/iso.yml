@@ -1,0 +1,32 @@
+name: Construir Quetzal OS
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Liberar espacio
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools xorriso mtools grub-pc-bin grub-efi-amd64-bin grub-common
+          M=http://archive.ubuntu.com/ubuntu
+          F=$(curl -fsSL $M/dists/resolute/main/binary-amd64/Packages.xz | xz -dc | awk '/^Package: debootstrap$/{x=1} x && /^Filename:/{print $2; exit}')
+          curl -fsSL -o debootstrap.deb $M/$F
+          sudo apt-get install -y ./debootstrap.deb
+      - name: Construir la ISO
+        run: |
+          unzip -o quetzal-os-fuentes.zip -d src
+          sudo bash src/build.sh
+      - name: Publicar la ISO
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir salida
+          split -b 1900M -d -a 1 --numeric-suffixes=1 src/work/quetzal-os-1.0-amd64.iso salida/quetzal-os.iso.parte
+          (cd src/work && sha256sum quetzal-os-1.0-amd64.iso) > salida/sha256.txt
+          gh release create "v1.0-$GITHUB_RUN_NUMBER" salida/* --title "Quetzal OS 1.0" --notes "Une las partes para obtener la ISO."
