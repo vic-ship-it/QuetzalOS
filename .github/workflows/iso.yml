@@ -27,6 +27,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir salida
-          split -b 1900M -d -a 1 --numeric-suffixes=1 src/work/quetzal-os-1.0-amd64.iso salida/quetzal-os.iso.parte
-          (cd src/work && sha256sum quetzal-os-1.0-amd64.iso) > salida/sha256.txt
-          gh release create "v1.0-$GITHUB_RUN_NUMBER" salida/* --title "Quetzal OS 1.0" --notes "Une las partes para obtener la ISO."
+          split -b 1900M -d -a 1 --numeric-suffixes=1 src/work/quetzal-os-1.1-amd64.iso salida/quetzal-os.iso.parte
+          (cd src/work && sha256sum quetzal-os-1.1-amd64.iso) > salida/sha256.txt
+          gh release create "v1.1-$GITHUB_RUN_NUMBER" salida/* --title "Quetzal OS 1.1" --notes "Une las partes para obtener la ISO."
