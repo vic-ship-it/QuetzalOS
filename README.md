@@ -1,5 +1,5 @@
 # QuetzalOS
-Sistema Operativo creado sobre debian puede arrancar aplicaciones de los siguientes Sistemas Operativos: Linux, Windows, MacOS, Android
+Sistema Operativo creado sobre debian, Kali Linux, AntiX Linux puede arrancar aplicaciones de los siguientes Sistemas Operativos: Linux, Windows, MacOS, Android
 ejecuta este comando en PowerShell para juntar las dos partes de la imagen ISO, dentro de la carpeta donde están:
 
 cmd /c copy /b "*.iso.parte1" + "*.iso.parte2" "quetzal-os.iso"
